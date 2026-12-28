@@ -4,13 +4,9 @@
  */
 // The native runtime ABI for a target with no operating system.
 //
-// An object emitted by `nilassembler --freestanding` imports five symbols --
-// nyrt_abi_version, nyrt_context_begin, nyrt_context_end, nyrt_fail and
-// nyrt_profile_site -- plus, only if the program allocates, nyrt_alloc,
-// nyrt_mem_copy and nyrt_str_length, and nyrt_str_compare only if it compares
-// text. It imports nothing else, and no libc at all. This translation unit supplies all of them without calling into libc
-// or a kernel, so a freestanding host can link it instead of reimplementing
-// the boundary or satisfying it with stubs that fail if reached.
+// A freestanding entry imports five core hooks. Checked integer Booleans,
+// allocation, and text comparison add their own hooks on demand. This
+// translation unit supplies them without calling into libc or a kernel.
 //
 // What it deliberately does not do: own memory, format, read a clock, or
 // touch a device. Those belong to a host. nyrt_fail reports through a weak
@@ -130,8 +126,23 @@ void nyrt_profile_site(const char *file, const char *function,
   // The default reporter does nothing, and a host's may return anyway: either
   // way a failed program must not continue. Stop here rather than unwinding
   // into broken state.
+  // A volatile access keeps an optimizing compiler from deleting the loop.
+  const volatile bool stopped = true;
   for (;;) {
+    (void)stopped;
   }
+}
+
+// Match the hosted runtime's checked integer conversion.
+std::int64_t nyrt_bool_i64(std::int64_t value) noexcept {
+  if (value != 0 && value != 1) {
+    // Keep a full-width pointer in the fixed image. Folding the address
+    // into a 32-bit immediate breaks x86-64 links above 4 GiB.
+    static const char *const volatile message =
+        "NIL native runtime error: boolean requires 0 or 1\n";
+    nyrt_fail(message);
+  }
+  return value;
 }
 
 // Installs the region allocation draws from. Exported rather than imported:
