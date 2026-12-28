@@ -8,10 +8,11 @@ This archive targets fixed-address consumers. The framework’s ELF link checks 
 
 - [Engineering notes](notebook/README.md)
 - [Freestanding native targets](docs/advanced/freestanding-targets.md)
+- [NIL-0203: Document the host buffer contract](docs/design/NIL-0203-freestanding-host-buffers.md)
 
 ## Source package
 
-[NIL Framework](https://github.com/exec-software/exec-nil-framework) mounts this
+[NIL Framework](https://github.com/exec-software/exec-nilf) mounts this
 unit at `nilruntime-freestanding`. The [Execute project](djinn.nilf-runtime-freestanding.nildata) and
 [version](version) identify the source archive independently of SDK releases.
 
