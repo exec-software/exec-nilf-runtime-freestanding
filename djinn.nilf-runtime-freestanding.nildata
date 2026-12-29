@@ -13,6 +13,7 @@ object
       item is "freestanding_runtime.cpp"
       item is "notebook"
       item is "readme.md"
+      item is "tests"
     end array
   end object
 end object

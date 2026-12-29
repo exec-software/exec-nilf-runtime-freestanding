@@ -10,6 +10,16 @@ This archive targets fixed-address consumers. The framework’s ELF link checks 
 - [Freestanding native targets](docs/advanced/freestanding-targets.md)
 - [NIL-0203: Document the host buffer contract](docs/design/NIL-0203-freestanding-host-buffers.md)
 
+## Checked integer Booleans
+
+On Linux x86-64, set `NIL_SDK` to an LLVM-enabled SDK and run the test against
+a freestanding archive built from this unit. The [decision record](docs/design/NIL-0240-freestanding-integer-booleans.md)
+includes a standalone build command.
+
+```sh
+bash tests/boolean.sh /path/to/libnilruntime_freestanding.a
+```
+
 ## Source package
 
 [NIL Framework](https://github.com/exec-software/exec-nilf) mounts this
